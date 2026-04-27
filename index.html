@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="PracticePulse - Free practice management software for healthcare practitioners. Calendar, patient records, invoicing, telehealth, and more.">
+    <meta name="keywords" content="practice management, healthcare software, clinic management, patient records, medical billing, telehealth">
+    <meta property="og:title" content="PracticePulse | Free Practice Management Software">
+    <meta property="og:description" content="Run your whole practice from one calendar. Join 45,000+ practitioners using PracticePulse for free.">
+    <meta property="og:type" content="website">
+    <title>PracticePulse | Free Practice Management Software for Healthcare</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --primary-bg: #eef2ff;
+            --primary-bg-hover: #e0e7ff;
+            --secondary: #0f172a;
+            --accent: #06b6d4;
+            --accent-bg: #ecfeff;
+            --success: #10b981;
+            --success-bg: #d1fae5;
+            --warning: #f59e0b;
+            --warning-bg: #fef3c7;
+            --danger: #ef4444;
+            --danger-bg: #fee2e2;
+            --text: #1e293b;
+            --text-light: #475569;
+            --text-muted: #64748b;
+            --bg: #ffffff;
+            --bg-light: #f8fafc;
+            --bg-offset: #f1f5f9;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.04);
+            --radius-sm: 0.5rem;
+            --radius: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            --radius-full: 9999px;
+            --sidebar-width: 260px;
+            --header-height: 64px;
+            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        *:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+
+        /* ========== LANDING PAGE ========== */
+        .landing-page { display: block; }
+
+        .top-banner {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; text-align: center; padding: 0.75rem 1rem;
+            font-size: 0.9rem; font-weight: 500; letter-spacing: 0.01em;
+        }
+        .top-banner strong {
+            background: white; color: var(--primary); padding: 0.2rem 0.75rem;
+            border-radius: var(--radius-full); margin: 0 0.25rem; font-weight: 700;
+        }
+
+        .navbar {
+            background: var(--bg); border-bottom: 1px solid var(--border);
+            padding: 0.75rem 2rem; position: sticky; top: 0; z-index: 1000;
+            backdrop-filter: blur(12px); background: rgba(255,255,255,0.95);
+        }
+        .nav-container {
+            max-width: 1280px; margin: 0 auto; display: flex;
+            justify-content: space-between; align-items: center; gap: 1rem;
+        }
+        .logo {
+            font-size: 1.4rem; font-weight: 800; color: var(--primary);
+            text-decoration: none; display: flex; align-items: center; gap: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        .logo-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: var(--radius-sm); display: flex; align-items: center;
+            justify-content: center; color: white; font-size: 1.1rem;
+        }
+        .nav-links { display: flex; gap: 1.75rem; align-items: center; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-light); font-weight: 500;
+            font-size: 0.9rem; transition: color 0.2s; white-space: nowrap;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-nav {
+            background: var(--primary); color: white !important;
+            padding: 0.6rem 1.5rem; border-radius: var(--radius-full);
+            font-weight: 600 !important; transition: all 0.2s !important;
+        }
+        .btn-nav:hover { background: var(--primary-dark) !important; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+        .hero {
+            background: linear-gradient(180deg, #faf5ff 0%, #eef2ff 50%, #ecfeff 100%);
+            padding: 5rem 2rem 4rem; text-align: center; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(99,102,241,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(6,182,212,0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .hero-content { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+        .hero-badge {
+            display: inline-block; background: var(--primary-bg); color: var(--primary);
+            padding: 0.35rem 1rem; border-radius: var(--radius-full); font-weight: 600;
+            font-size: 0.85rem; margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-size: 3.25rem; font-weight: 800; line-height: 1.15;
+            margin-bottom: 1.25rem; letter-spacing: -0.03em; color: var(--secondary);
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem; color: var(--text-light); max-width: 650px;
+            margin: 0 auto 2rem; line-height: 1.7;
+        }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn-hero-primary {
+            background: var(--primary); color: white; border: none;
+            padding: 1rem 2.5rem; border-radius: var(--radius-full);
+            font-weight: 700; font-size: 1.05rem; cursor: pointer;
+            transition: all 0.2s; box-shadow: 0 4px 15px rgba(99,102,241,0.4);
+        }
+        .btn-hero-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(99,102,241,0.5); }
+        .btn-hero-secondary {
+            background: white; color: var(--primary); border: 2px solid var(--border);
+            padding: 1rem 2.5rem; border-radius: var(--radius-full);
+            font-weight: 700; font-size: 1.05rem; cursor: pointer; transition: all 0.2s;
+        }
+        .btn-hero-secondary:hover { border-color: var(--primary); background: var(--primary-bg); }
+        .hero-metric { margin-top: 3rem; display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+        .hero-metric-item { text-align: center; }
+        .hero-metric-value { font-size: 2rem; font-weight: 800; color: var(--primary); }
+        .hero-metric-label { font-size: 0.85rem; color: var(--text-muted); }
+
+        .demo-preview {
+            max-width: 1100px; margin: -3rem auto 0; position: relative;
+            z-index: 2; padding: 0 1rem;
+        }
+        .demo-card {
+            background: white; border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl); border: 1px solid var(--border); overflow: hidden;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; }
+        .section-label {
+            text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700;
+            font-size: 0.8rem; color: var(--primary); margin-bottom: 0.75rem;
+        }
+        .section-title {
+            font-size: 2.5rem; font-weight: 800; text-align: center;
+            margin-bottom: 1rem; letter-spacing: -0.02em; color: var(--secondary);
+        }
+        .section-subtitle {
+            text-align: center; color: var(--text-muted); margin-bottom: 3rem;
+            max-width: 600px; margin-left: auto; margin-right: auto; font-size: 1.1rem;
+        }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+        .feature-card {
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 1.75rem; transition: all 0.3s;
+        }
+        .feature-card:hover { border-color: var(--primary-light); box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+        .feature-icon {
+            width: 48px; height: 48px; border-radius: var(--radius);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 1rem;
+        }
+        .feature-icon.purple{background:#eef2ff;color:#6366f1}.feature-icon.cyan{background:#ecfeff;color:#06b6d4}
+        .feature-icon.green{background:#d1fae5;color:#10b981}.feature-icon.amber{background:#fef3c7;color:#f59e0b}
+        .feature-icon.rose{background:#fee2e2;color:#ef4444}.feature-icon.indigo{background:#e0e7ff;color:#4338ca}
+        .feature-card h3 { margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .feature-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+        .stories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; }
+        .story-card {
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 2rem; transition: all 0.3s; position: relative;
+        }
+        .story-card:hover { box-shadow: var(--shadow-lg); border-color: var(--primary-light); }
+        .story-card .quote-icon { font-size: 3rem; color: var(--primary-light); opacity: 0.3; position: absolute; top: 1rem; right: 1.5rem; line-height: 1; }
+        .story-text { font-size: 1.05rem; color: var(--text); margin-bottom: 1.5rem; font-style: italic; line-height: 1.7; position: relative; z-index: 1; }
+        .story-author { display: flex; align-items: center; gap: 0.75rem; }
+        .story-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.1rem; }
+        .story-name { font-weight: 700; color: var(--secondary); }
+        .story-role { font-size: 0.8rem; color: var(--text-muted); }
+
+        .integrations-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 2.5rem; align-items: center; padding: 2rem 0; opacity: 0.7; }
+        .integration-logo { font-size: 1.2rem; font-weight: 700; color: var(--text-muted); transition: all 0.2s; }
+        .integration-logo:hover { color: var(--primary); opacity: 1; }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--secondary), #1e1b4b);
+            border-radius: var(--radius-xl); padding: 4rem 3rem; text-align: center;
+            color: white; position: relative; overflow: hidden;
+        }
+        .cta-section::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(99,102,241,0.3) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .cta-section h2 { font-size: 2.5rem; margin-bottom: 1rem; position: relative; }
+        .cta-section p { margin-bottom: 2rem; opacity: 0.9; font-size: 1.1rem; position: relative; }
+        .cta-section .btn-hero-primary { background: white; color: var(--primary); box-shadow: 0 4px 20px rgba(255,255,255,0.3); position: relative; }
+        .cta-section .btn-hero-primary:hover { background: #f0f0ff; }
+
+        .footer {
+            background: var(--secondary); color: #94a3b8; padding: 4rem 2rem 2rem;
+        }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; }
+        .footer h4 { color: white; margin-bottom: 1.25rem; }
+        .footer a { color: #94a3b8; text-decoration: none; display: block; margin-bottom: 0.65rem; font-size: 0.9rem; transition: color 0.2s; }
+        .footer a:hover { color: var(--primary-light); }
+        .footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 2rem; border-top: 1px solid #1e293b; text-align: center; font-size: 0.8rem; }
+
+        /* ========== MODAL ========== */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center;
+            align-items: center; animation: fadeIn 0.2s ease;
+        }
+        .modal-overlay.active { display: flex; }
+        @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+        .modal {
+            background: white; border-radius: var(--radius-xl); padding: 2.5rem;
+            max-width: 480px; width: 90%; animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); float: right; }
+
+        /* ========== APP INTERFACE (Hidden by default) ========== */
+        .app-container { display: none; min-height: 100vh; }
+
+        .app-sidebar {
+            width: var(--sidebar-width); min-width: var(--sidebar-width);
+            height: 100vh; background: var(--bg); border-right: 1px solid var(--border-light);
+            display: flex; flex-direction: column; position: fixed; left: 0; top: 0;
+            z-index: 100; overflow-y: auto; box-shadow: var(--shadow-xs);
+        }
+        .app-sidebar-header {
+            padding: 1rem 1.5rem; display: flex; align-items: center;
+            gap: 0.75rem; min-height: var(--header-height); border-bottom: 2px solid var(--primary-bg);
+            cursor: pointer;
+        }
+        .app-sidebar-logo {
+            width: 38px; height: 38px; background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;
+        }
+        .app-sidebar-brand { font-weight: 700; font-size: 1.1rem; color: var(--text); }
+        .app-sidebar-brand span { color: var(--primary); }
+        .app-sidebar-nav { flex: 1; padding: 0.5rem 0.75rem; display: flex; flex-direction: column; gap: 0.1rem; }
+        .app-nav-section { margin-top: 0.5rem; }
+        .app-nav-section-title {
+            font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.06em; color: var(--primary-light); padding: 0.5rem 0.85rem;
+        }
+        .app-nav-item {
+            display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem;
+            border-radius: var(--radius-sm); cursor: pointer; transition: all var(--transition);
+            color: var(--text-light); text-decoration: none; font-size: 0.88rem;
+            font-weight: 500; white-space: nowrap; border: none; background: none; width: 100%; text-align: left;
+        }
+        .app-nav-item:hover { background: var(--primary-bg-hover); color: var(--primary); }
+        .app-nav-item.active {
+            background: var(--primary-bg); color: var(--primary); font-weight: 600;
+            border-left: 3px solid var(--primary);
+        }
+        .app-nav-icon { font-size: 1.15rem; width: 24px; text-align: center; flex-shrink: 0; }
+        .app-nav-badge { margin-left: auto; background: var(--accent); color: white; font-size: 0.65rem; padding: 0.12rem 0.5rem; border-radius: var(--radius-full); font-weight: 700; }
+        .app-sidebar-footer { padding: 1rem 1.25rem; border-top: 1px solid var(--border-light); display: flex; align-items: center; gap: 0.75rem; }
+        .app-sidebar-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #06b6d4); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; }
+
+        .app-main {
+            flex: 1; margin-left: var(--sidebar-width); min-height: 100vh;
+            display: flex; flex-direction: column; background: var(--bg-light);
+        }
+        .app-header {
+            height: var(--header-height); background: var(--bg);
+            border-bottom: 1px solid var(--border-light); display: flex;
+            align-items: center; padding: 0 1.5rem; gap: 1rem;
+            position: sticky; top: 0; z-index: 90;
+        }
+        .app-page-content { flex: 1; padding: 1.5rem; overflow-y: auto; }
+
+        .app-page-header {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;
+        }
+        .app-page-title { font-size: 1.6rem; font-weight: 800; color: var(--text); }
+        .app-page-subtitle { color: var(--text-muted); font-size: 0.85rem; }
+
+        .btn {
+            padding: 0.6rem 1.4rem; border-radius: var(--radius-full); font-weight: 600;
+            font-size: 0.85rem; cursor: pointer; transition: all var(--transition);
+            border: none; display: inline-flex; align-items: center; gap: 0.4rem;
+            text-decoration: none; white-space: nowrap;
+        }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(99,102,241,0.3); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+        .btn-outline { background: var(--bg); border: 2px solid var(--border); color: var(--text); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-bg); }
+        .btn-sm { padding: 0.35rem 0.85rem; font-size: 0.78rem; }
+        .btn-lg { padding: 0.8rem 2rem; font-size: 0.95rem; }
+
+        .app-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+        .app-stat-card {
+            background: var(--bg); border-radius: var(--radius); padding: 1.25rem;
+            border: 1px solid var(--border-light); display: flex; align-items: center; gap: 1rem;
+        }
+        .app-stat-icon {
+            width: 46px; height: 46px; border-radius: var(--radius-sm); display: flex;
+            align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+        }
+        .app-stat-value { font-size: 1.4rem; font-weight: 800; }
+        .app-stat-label { font-size: 0.75rem; color: var(--text-muted); }
+
+        .app-card {
+            background: var(--bg); border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+        }
+        .app-card-header {
+            padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-light);
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+        }
+        .app-card-body { padding: 1.25rem; }
+        .app-empty-state { text-align: center; padding: 3rem 1rem; color: var(--text-muted); }
+
+        /* Calendar inside app */
+        .cal-grid { display: grid; grid-template-columns: repeat(7,1fr); min-height: 400px; }
+        .cal-day-names { display: grid; grid-template-columns: repeat(7,1fr); text-align: center; padding: 0.5rem; font-weight: 700; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
+        .cal-day { border: 1px solid var(--border-light); padding: 0.4rem; min-height: 75px; cursor: pointer; transition: all var(--transition); font-size: 0.8rem; }
+        .cal-day:hover { background: var(--primary-bg); }
+        .cal-day.today { background: var(--primary-bg); }
+        .cal-day-num { font-weight: 700; margin-bottom: 0.2rem; display: inline-block; width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%; }
+        .cal-day.today .cal-day-num { background: var(--primary); color: white; }
+        .cal-apt { font-size: 0.62rem; padding: 0.1rem 0.3rem; border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 0.1rem; cursor: pointer; font-weight: 500; }
+        .cal-apt.p{background:#eef2ff;color:#6366f1}.cal-apt.g{background:#d1fae5;color:#10b981}
+        .cal-apt.pk{background:#ffe0ec;color:#ec4899}.cal-apt.b{background:#e8f4ff;color:#3b82f6}
+        .cal-apt.o{background:#fff3e0;color:#f97316}
+
+        /* Toast */
+        .toast-container { position: fixed; top: 1rem; right: 1rem; z-index: 3000; display: flex; flex-direction: column; gap: 0.5rem; }
+        .toast { padding: 0.8rem 1.25rem; border-radius: var(--radius-sm); color: white; font-weight: 600; font-size: 0.85rem; box-shadow: var(--shadow-lg); animation: slideInR 0.3s ease; cursor: pointer; max-width: 380px; }
+        @keyframes slideInR{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+        .toast-success{background:var(--success)}.toast-error{background:var(--danger)}.toast-info{background:var(--primary)}.toast-warning{background:#f97316}
+
+        /* Form */
+        .form-group{margin-bottom:1rem}.form-label{display:block;font-weight:700;margin-bottom:0.3rem;font-size:0.8rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.03em}
+        .form-input,.form-select,.form-textarea{width:100%;padding:0.65rem 0.75rem;border:2px solid var(--border);border-radius:var(--radius-sm);font-size:0.9rem;background:var(--bg-light);color:var(--text);transition:all var(--transition);font-family:var(--font)}
+        .form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--primary);background:var(--bg);box-shadow:0 0 0 3px rgba(99,102,241,0.08)}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+        @media(max-width:768px){
+            .hero h1{font-size:2.25rem}.hero p{font-size:1rem}.section-title{font-size:1.75rem}
+            .nav-links{display:none}.footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+            .cta-section{padding:2.5rem 1.5rem}.cta-section h2{font-size:1.75rem}
+            .demo-preview{margin-top:-1rem}.hero-metric{gap:1.5rem}.stories-grid{grid-template-columns:1fr}
+            .app-sidebar{transform:translateX(-100%);z-index:150}
+            .app-sidebar.mobile-open{transform:translateX(0)}
+            .app-main{margin-left:0!important}
+            .form-row{grid-template-columns:1fr}
+        }
+        @media(max-width:480px){
+            .hero h1{font-size:1.75rem}.hero{padding:3rem 1rem 2rem}
+            .container{padding:3rem 1rem}.footer-grid{grid-template-columns:1fr}
+            .integrations-bar{gap:1.5rem}.hero-buttons{flex-direction:column;align-items:center}
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== LANDING PAGE ========== -->
+<div class="landing-page" id="landingPage">
+    <div class="top-banner">🎉 <strong>FREE</strong> core software — no credit card required. Join 45,000+ practitioners.</div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo"><div class="logo-icon">P</div>PracticePulse</a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#stories">Stories</a>
+                <a href="#integrations">Integrations</a>
+                <a href="#signup-section">Pricing</a>
+                <a href="#" class="btn-nav" onclick="enterApp(); return false;">Start Free →</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🆕 Now with AI-powered clinical notes</div>
+            <h1>Run your whole practice<br>from your <span>calendar</span></h1>
+            <p>PracticePulse automates and removes your administration — from reminders and patient records to payments, clinical notes, and financial reports. Not just digitised. <strong>Automated.</strong></p>
+            <div class="hero-buttons">
+                <button class="btn-hero-primary" onclick="enterApp()">IT'S FREE. START NOW →</button>
+                <button class="btn-hero-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">See all features ↓</button>
+            </div>
+            <div class="hero-metric">
+                <div class="hero-metric-item"><div class="hero-metric-value">45,000+</div><div class="hero-metric-label">Practitioners</div></div>
+                <div class="hero-metric-item"><div class="hero-metric-value">1 hour</div><div class="hero-metric-label">Saved per day</div></div>
+                <div class="hero-metric-item"><div class="hero-metric-value">96%</div><div class="hero-metric-label">Satisfaction rate</div></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="demo-preview">
+        <div class="demo-card">
+            <div style="display:flex; background:#f8fafc; border-bottom:1px solid #e2e8f0; flex-wrap:wrap;">
+                <div style="width:180px; padding:1rem; border-right:1px solid #e2e8f0; min-width:150px;">
+                    <div style="font-weight:700; color:#6366f1;">Today</div>
+                    <div style="font-size:2rem; font-weight:800;">22</div>
+                    <div style="color:#64748b; font-size:0.85rem;">November 2025</div>
+                </div>
+                <div style="flex:1; padding:0.75rem; min-width:250px;">
+                    <div style="display:grid; grid-template-columns:50px 1fr; gap:0.3rem; font-size:0.82rem;">
+                        <div style="color:#64748b; padding:0.3rem 0;">7 AM</div><div></div>
+                        <div style="color:#64748b; padding:0.3rem 0;">8 AM</div>
+                        <div style="background:#eef2ff; padding:0.3rem 0.6rem; border-radius:4px; border-left:3px solid #6366f1; font-weight:500;">Trevor Smith</div>
+                        <div style="color:#64748b; padding:0.3rem 0;">9 AM</div>
+                        <div style="background:#ecfeff; padding:0.3rem 0.6rem; border-radius:4px; border-left:3px solid #06b6d4; font-weight:500;">Lisa Jones</div>
+                        <div style="color:#64748b; padding:0.3rem 0;">10 AM</div>
+                        <div style="background:#eef2ff; padding:0.3rem 0.6rem; border-radius:4px; border-left:3px solid #6366f1; font-weight:500;">Lexi Spurr</div>
+                        <div style="color:#64748b; padding:0.3rem 0;">11 AM</div>
+                        <div style="background:#fef3c7; padding:0.3rem 0.6rem; border-radius:4px; border-left:3px solid #f59e0b; font-weight:500;">Marcus Turner</div>
+                        <div style="color:#64748b; padding:0.3rem 0;">12 PM</div>
+                        <div style="background:#d1fae5; padding:0.3rem 0.6rem; border-radius:4px; text-align:center; font-weight:600; color:#10b981;">LUNCH</div>
+                    </div>
+                </div>
+                <div style="width:220px; padding:1rem; background:white; border-left:1px solid #e2e8f0; font-size:0.8rem; min-width:180px;">
+                    <div style="font-weight:700; margin-bottom:0.5rem;">Patient Details</div>
+                    <div style="background:#eef2ff; padding:0.5rem; border-radius:6px; margin-bottom:0.4rem;">
+                        <strong>Trevor Smith</strong><br><span style="color:#64748b;">DOB: 03-Jun-1997</span><br><span style="color:#10b981;">✓ Confirmed</span>
+                    </div>
+                    <div style="background:#f8fafc; padding:0.5rem; border-radius:6px;">
+                        <strong>Lisa Jones</strong><br><span style="color:#64748b;">DOB: 15-Mar-1985</span><br><span style="color:#f59e0b;">⏳ Rescheduled</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="features">
+        <div class="section-label">ALL THE FEATURES YOU NEED</div>
+        <h2 class="section-title">Everything to run your practice</h2>
+        <p class="section-subtitle">From calendar management to financial reports — all automated, all integrated, all in one place.</p>
+        <div class="features-grid">
+            <div class="feature-card"><div class="feature-icon purple">📅</div><h3>Calendar & Reminders</h3><p>Make an appointment and PracticePulse automatically manages reminders, fees, invoices, and clinical notes. SMS reminders reduce no-shows by up to 40%.</p></div>
+            <div class="feature-card"><div class="feature-icon cyan">📋</div><h3>Patient Records</h3><p>Track everything — case notes, lab results, clinical templates, intake forms. All profession-specific tools to monitor every aspect of patient health.</p></div>
+            <div class="feature-card"><div class="feature-icon green">💳</div><h3>Invoicing & Payments</h3><p>Auto-generated invoices that meet requirements for Medicare, DVA, NDIS, and insurers. Add payment details once for automatic processing.</p></div>
+            <div class="feature-card"><div class="feature-icon amber">📊</div><h3>Financial Reports</h3><p>Track and manage your practice with extensive reporting — finances, patients, appointments, referrals, and communications. P&L at a glance.</p></div>
+            <div class="feature-card"><div class="feature-icon rose">📱</div><h3>Telehealth</h3><p>See patients online as easily as face-to-face. Flexible remote treatment with integrated clinical notes and billing. HIPAA-compliant video.</p></div>
+            <div class="feature-card"><div class="feature-icon indigo">🏦</div><h3>Rebates Processing</h3><p>One-click rebates processing from Medicare and funding bodies. Faster payments, less paperwork, automatic reconciliation.</p></div>
+            <div class="feature-card"><div class="feature-icon purple">📠</div><h3>Online Fax & E-Scripts</h3><p>Send faxes from anywhere. Issue e-scripts directly via SMS or email. Faster, more convenient, fewer errors than paper scripts.</p></div>
+            <div class="feature-card"><div class="feature-icon cyan">🔗</div><h3>Integrations</h3><p>Connect with Xero, HICAPS, Medicare, Tyro, Physitrack, ReferralNet, Heidi, Coviu, and more. Bring all your tools together.</p></div>
+        </div>
+    </div>
+
+    <div style="background:var(--bg-light); max-width:100%; padding:5rem 2rem;" id="stories">
+        <div style="max-width:1200px; margin:0 auto;">
+            <div class="section-label">STORIES</div>
+            <h2 class="section-title">Hear from our practitioners</h2>
+            <p class="section-subtitle">Real practitioners. Real practices. Real results with PracticePulse.</p>
+            <div class="stories-grid">
+                <div class="story-card"><div class="quote-icon">"</div><p class="story-text">"With its ease of use and accurate recording of notes, PracticePulse has never let me down. I save at least an hour every single day."</p><div class="story-author"><div class="story-avatar">D</div><div><div class="story-name">Derek M.</div><div class="story-role">Physiotherapist • Moate, Ireland</div></div></div></div>
+                <div class="story-card"><div class="quote-icon">"</div><p class="story-text">"Very accessible to somebody doing a new business on a shoestring budget like me. I couldn't afford other systems."</p><div class="story-author"><div class="story-avatar">K</div><div><div class="story-name">Kelly R.</div><div class="story-role">General Practitioner • Canberra</div></div></div></div>
+                <div class="story-card"><div class="quote-icon">"</div><p class="story-text">"I love the ease of automatically sending reminders. My no-show rate dropped dramatically."</p><div class="story-author"><div class="story-avatar">L</div><div><div class="story-name">Livia S.</div><div class="story-role">Physiotherapist • St. Kilda</div></div></div></div>
+                <div class="story-card"><div class="quote-icon">"</div><p class="story-text">"The invoicing automation alone saved me 5 hours a week. Medicare rebates processed in one click."</p><div class="story-author"><div class="story-avatar">J</div><div><div class="story-name">James T.</div><div class="story-role">Psychologist • Melbourne</div></div></div></div>
+                <div class="story-card"><div class="quote-icon">"</div><p class="story-text">"Telehealth integration was seamless. My patients love the flexibility."</p><div class="story-author"><div class="story-avatar">M</div><div><div class="story-name">Maria G.</div><div class="story-role">Dietitian • Sydney</div></div></div></div>
+                <div class="story-card"><div class="quote-icon">"</div><p class="story-text">"The financial reports give me insights I never had before. I can see exactly where to improve."</p><div class="story-author"><div class="story-avatar">R</div><div><div class="story-name">Raj P.</div><div class="story-role">Osteopath • Auckland</div></div></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="integrations">
+        <div class="section-label">BRING YOUR TOOLS TOGETHER</div>
+        <h2 class="section-title">Integrates with your workflow</h2>
+        <p class="section-subtitle">PracticePulse connects with the tools you already use and love.</p>
+        <div class="integrations-bar">
+            <span class="integration-logo" style="color:#13b5ea;">HICAPS</span>
+            <span class="integration-logo">▸ xero</span>
+            <span class="integration-logo">tyro</span>
+            <span class="integration-logo" style="color:#018265;">medicare</span>
+            <span class="integration-logo">physitrack</span>
+            <span class="integration-logo">ReferralNet</span>
+            <span class="integration-logo">heidi</span>
+            <span class="integration-logo">coviu</span>
+        </div>
+    </div>
+
+    <div class="container" id="signup-section">
+        <div class="cta-section">
+            <div class="section-label" style="color:rgba(255,255,255,0.7);">IT'S FREE. START NOW.</div>
+            <h2>Join 45,000+ practitioners<br>running their practice with PracticePulse</h2>
+            <p>Signup is free, quick, and no credit card is required.<br>Start saving an hour every day.</p>
+            <button class="btn-hero-primary" onclick="enterApp()">USE PRACTICEPULSE FOR FREE →</button>
+            <p style="font-size:0.8rem; opacity:0.6; margin-top:1rem;">Free core software. Premium features available.</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div><h4>🏥 PracticePulse</h4><p style="color:#94a3b8; font-size:0.9rem;">Free practice management software for healthcare practitioners. Run your whole practice from one calendar.</p></div>
+            <div><h4>Product</h4><a href="#features">Features</a><a href="#stories">Testimonials</a><a href="#integrations">Integrations</a><a href="#">Pricing</a></div>
+            <div><h4>Support</h4><a href="#">Help Center</a><a href="#">Contact Us</a><a href="#">API Docs</a></div>
+            <div><h4>Company</h4><a href="#">About Us</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+        </div>
+        <div class="footer-bottom"><p>© 2025 PracticePulse. All rights reserved. | Free core software. Premium features available.</p></div>
+    </footer>
+</div>
+
+<!-- ========== APP INTERFACE ========== -->
+<div class="app-container" id="appContainer">
+    <aside class="app-sidebar" id="appSidebar">
+        <div class="app-sidebar-header" onclick="navigateTo('schedule')">
+            <div class="app-sidebar-logo">P</div>
+            <div class="app-sidebar-brand">Practice<span>Pulse</span></div>
+        </div>
+        <nav class="app-sidebar-nav">
+            <div class="app-nav-section">
+                <div class="app-nav-section-title">Main</div>
+                <button class="app-nav-item active" onclick="navigateTo('schedule')" data-nav="schedule">
+                    <span class="app-nav-icon">📅</span> Schedule <span class="app-nav-badge" id="todayBadge">4</span>
+                </button>
+                <button class="app-nav-item" onclick="navigateTo('patients')" data-nav="patients">
+                    <span class="app-nav-icon">👥</span> Patients
+                </button>
+                <button class="app-nav-item" onclick="navigateTo('finances')" data-nav="finances">
+                    <span class="app-nav-icon">💰</span> Finances
+                </button>
+                <button class="app-nav-item" onclick="navigateTo('reports')" data-nav="reports">
+                    <span class="app-nav-icon">📊</span> Reports
+                </button>
+                <button class="app-nav-item" onclick="navigateTo('contacts')" data-nav="contacts">
+                    <span class="app-nav-icon">📇</span> Contacts
+                </button>
+            </div>
+            <div class="app-nav-section">
+                <div class="app-nav-section-title">Account</div>
+                <button class="app-nav-item" onclick="navigateTo('settings')" data-nav="settings">
+                    <span class="app-nav-icon">⚙️</span> Settings
+                </button>
+                <button class="app-nav-item" onclick="exitApp()">
+                    <span class="app-nav-icon">🚪</span> Sign Out
+                </button>
+            </div>
+        </nav>
+        <div class="app-sidebar-footer">
+            <div class="app-sidebar-avatar">DR</div>
+            <div style="font-size:0.82rem;"><strong>Dr. Rachel Green</strong><br><span style="color:var(--text-muted);font-size:0.7rem;">General Practitioner</span></div>
+        </div>
+    </aside>
+
+    <div class="app-main">
+        <header class="app-header">
+            <button class="btn btn-outline btn-sm" onclick="toggleMobileSidebar()" style="display:none;" id="mobileMenuBtn">☰</button>
+            <span style="font-weight:600;color:var(--text-light);">👋 Good morning, <strong>Dr. Green</strong></span>
+            <div style="margin-left:auto; display:flex; gap:1.5rem; align-items:center;">
+                <div style="text-align:center;"><div style="font-weight:700;color:var(--primary);">96%</div><div style="font-size:0.65rem;color:var(--text-muted);">Satisfaction</div></div>
+                <div style="text-align:center;"><div style="font-weight:700;" id="headerTodayCount">4</div><div style="font-size:0.65rem;color:var(--text-muted);">Today</div></div>
+                <button class="btn btn-outline btn-sm" onclick="showToast('No notifications','info')">🔔</button>
+            </div>
+        </header>
+
+        <div class="app-page-content">
+            <!-- SCHEDULE PAGE -->
+            <div id="schedulePage">
+                <div class="app-page-header">
+                    <div><h1 class="app-page-title">Schedule</h1><p class="app-page-subtitle">Manage your appointments and calendar</p></div>
+                    <button class="btn btn-primary btn-lg" onclick="openAptModal()">➕ New Appointment</button>
+                </div>
+                <div class="app-stats">
+                    <div class="app-stat-card"><div class="app-stat-icon" style="background:#eef2ff;color:#6366f1;">📅</div><div><div class="app-stat-value" id="statToday">4</div><div class="app-stat-label">Today</div></div></div>
+                    <div class="app-stat-card"><div class="app-stat-icon" style="background:#d1fae5;color:#10b981;">✅</div><div><div class="app-stat-value" id="statWeek">23</div><div class="app-stat-label">This Week</div></div></div>
+                    <div class="app-stat-card"><div class="app-stat-icon" style="background:#ffe0ec;color:#ec4899;">⏱️</div><div><div class="app-stat-value" id="statAvg">30m</div><div class="app-stat-label">Avg Duration</div></div></div>
+                    <div class="app-stat-card"><div class="app-stat-icon" style="background:#e8f4ff;color:#3b82f6;">👥</div><div><div class="app-stat-value" id="statNew">12</div><div class="app-stat-label">New This Month</div></div></div>
+                </div>
+                <div class="app-card">
+                    <div class="app-card-header">
+                        <div style="display:flex; align-items:center; gap:0.75rem;">
+                            <button class="btn btn-outline btn-sm" onclick="changeCalMonth(-1)">◀</button>
+                            <strong id="calMonthLabel">April 2026</strong>
+                            <button class="btn btn-outline btn-sm" onclick="changeCalMonth(1)">▶</button>
+                            <button class="btn btn-sm" style="background:var(--primary-bg);color:var(--primary);" onclick="goToTodayCal()">Today</button>
+                        </div>
+                    </div>
+                    <div class="app-card-body">
+                        <div class="cal-day-names"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+                        <div class="cal-grid" id="calGrid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PATIENTS PAGE -->
+            <div id="patientsPage" style="display:none;">
+                <div class="app-page-header"><div><h1 class="app-page-title">Patients</h1><p class="app-page-subtitle">Manage your patient records</p></div><button class="btn btn-primary" onclick="showToast('Patient form ready. Add patient details.','info')">➕ Add Patient</button></div>
+                <div class="app-stats">
+                    <div class="app-stat-card"><div class="app-stat-icon" style="background:#eef2ff;color:#6366f1;">👥</div><div><div class="app-stat-value">1,369</div><div class="app-stat-label">Total Patients</div></div></div>
+                    <div class="app-stat-card"><div class="app-stat-icon" style="background:#d1fae5;color:#10b981;">🆕</div><div><div class="app-stat-value">48</div><div class="app-stat-label">Active This Month</div></div></div>
+                </div>
+                <div class="app-card"><div class="app-card-body"><div class="app-empty-state"><div style="font-size:3rem;">👥</div><h3>Patient Directory</h3><p>Full patient management with search, records, and history. <a href="#" style="color:var(--primary);" onclick="showToast('Patient search ready','info');return false;">Search patients →</a></p></div></div></div>
+            </div>
+
+            <!-- FINANCES PAGE -->
+            <div id="financesPage" style="display:none;">
+                <div class="app-page-header"><div><h1 class="app-page-title">Finances</h1><p class="app-page-subtitle">Invoicing, expenses, and revenue tracking</p></div></div>
+                <div class="app-stats">
+                    <div class="app-stat-card"><div class="app-stat-icon" style="background:#d1fae5;color:#10b981;">💰</div><div><div class="app-stat-value">R45,200</div><div class="app-stat-label">Revenue This Month</div></div></div>
+                    <div class="app-stat-card"><div class="app-stat-icon" style="background:#fef3c7;color:#f59e0b;">📋</div><div><div class="app-stat-value">12</div><div class="app-stat-label">Pending Invoices</div></div></div>
+                </div>
+                <div class="app-card"><div class="app-card-body"><div class="app-empty-state"><div style="font-size:3rem;">💰</div><h3>Financial Dashboard</h3><p>Track revenue, expenses, invoices, and generate financial reports.</p></div></div></div>
+            </div>
+
+            <!-- REPORTS PAGE -->
+            <div id="reportsPage" style="display:none;">
+                <div class="app-page-header"><div><h1 class="app-page-title">Reports</h1><p class="app-page-subtitle">Practice performance, financial reports, and insights</p></div></div>
+                <div class="app-card"><div class="app-card-body"><div class="app-empty-state"><div style="font-size:3rem;">📊</div><h3>Reports & Analytics</h3><p>Comprehensive practice performance reports, financial summaries, and patient analytics.</p></div></div></div>
+            </div>
+
+            <!-- CONTACTS PAGE -->
+            <div id="contactsPage" style="display:none;">
+                <div class="app-page-header"><div><h1 class="app-page-title">Contacts</h1><p class="app-page-subtitle">Organisations, professionals, and secure messaging</p></div></div>
+                <div class="app-card"><div class="app-card-body"><div class="app-empty-state"><div style="font-size:3rem;">📇</div><h3>Contact Directory</h3><p>Manage organisations, referring professionals, and secure messages.</p></div></div></div>
+            </div>
+
+            <!-- SETTINGS PAGE -->
+            <div id="settingsPage" style="display:none;">
+                <div class="app-page-header"><div><h1 class="app-page-title">Settings</h1><p class="app-page-subtitle">Configure your practice profile and preferences</p></div></div>
+                <div class="app-card"><div class="app-card-body"><div class="app-empty-state"><div style="font-size:3rem;">⚙️</div><h3>Practice Settings</h3><p>Manage your profile, practice details, notifications, and integrations.</p></div></div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== APPOINTMENT MODAL ========== -->
+<div class="modal-overlay" id="aptModal">
+    <div class="modal">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+            <h3 id="aptModalTitle">New Appointment</h3>
+            <button class="modal-close" onclick="closeAptModal()">&times;</button>
+        </div>
+        <input type="hidden" id="aptId">
+        <div class="form-row">
+            <div class="form-group"><label class="form-label">Patient Name *</label><input type="text" class="form-input" id="aptName" placeholder="Enter patient name"></div>
+            <div class="form-group"><label class="form-label">Type</label><select class="form-select" id="aptType"><option>Consultation</option><option>Follow-up</option><option>Check-up</option><option>Procedure</option></select></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label class="form-label">Date *</label><input type="date" class="form-input" id="aptDate"></div>
+            <div class="form-group"><label class="form-label">Time *</label><input type="time" class="form-input" id="aptTime" value="09:00"></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label class="form-label">Duration</label><select class="form-select" id="aptDuration"><option value="15">15 min</option><option value="30" selected>30 min</option><option value="45">45 min</option><option value="60">1 hour</option></select></div>
+            <div class="form-group"><label class="form-label">Color</label><select class="form-select" id="aptColor"><option value="p">Purple</option><option value="g">Green</option><option value="pk">Pink</option><option value="b">Blue</option><option value="o">Orange</option></select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Notes</label><textarea class="form-textarea" id="aptNotes" rows="2"></textarea></div>
+        <div style="display:flex; gap:0.75rem; justify-content:flex-end; margin-top:1.5rem;">
+            <button class="btn btn-outline" onclick="closeAptModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveApt()">Save Appointment</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ============================================================
+// PRACTICEPULSE - COMPLETE APP
+// ============================================================
+
+let calMonth = new Date().getMonth();
+let calYear = new Date().getFullYear();
+let appointments = [];
+let selectedAptDate = null;
+let editingAptId = null;
+
+// Generate sample appointments
+function generateApts() {
+    const names = ['Trevor Smith','Lisa Jones','Lexi Spurr','Marcus Turner','Sarah Chen','David Williams','Emma Thompson','James Rodriguez','Olivia Brown','Noah Davis'];
+    const types = ['Consultation','Follow-up','Check-up','Procedure'];
+    const colors = ['p','g','pk','b','o'];
+    const apts = [];
+    const now = new Date();
+    for(let m=-1; m<=1; m++){
+        const md = new Date(now.getFullYear(), now.getMonth()+m, 1);
+        const dim = new Date(md.getFullYear(), md.getMonth()+1, 0).getDate();
+        for(let d=1; d<=dim; d++){
+            if(Math.random()>0.55) continue;
+            const n = Math.floor(Math.random()*3)+1;
+            for(let a=0; a<n; a++){
+                const h = Math.floor(Math.random()*8)+8;
+                const mn = Math.random()>0.5?'00':'30';
+                apts.push({
+                    id: Date.now()+Math.random(),
+                    patientName: names[Math.floor(Math.random()*names.length)],
+                    type: types[Math.floor(Math.random()*types.length)],
+                    date: `${md.getFullYear()}-${String(md.getMonth()+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,
+                    time: `${String(h).padStart(2,'0')}:${mn}`,
+                    duration: [15,30,30,45,60][Math.floor(Math.random()*5)],
+                    color: colors[Math.floor(Math.random()*colors.length)],
+                    notes: ''
+                });
+            }
+        }
+    }
+    return apts;
+}
+
+function init() {
+    const saved = localStorage.getItem('pp_appointments');
+    appointments = saved ? JSON.parse(saved) : generateApts();
+    if(!saved) localStorage.setItem('pp_appointments', JSON.stringify(appointments));
+    renderCalendar();
+    updateStats();
+    updateMobileBtn();
+    window.addEventListener('resize', updateMobileBtn);
+    document.addEventListener('keydown', e => { if(e.key==='Escape') closeAptModal(); });
+}
+
+function enterApp() {
+    document.getElementById('landingPage').style.display = 'none';
+    document.getElementById('appContainer').style.display = 'flex';
+    document.body.style.background = '#f8fafc';
+    init();
+    window.scrollTo(0,0);
+}
+
+function exitApp() {
+    document.getElementById('landingPage').style.display = 'block';
+    document.getElementById('appContainer').style.display = 'none';
+    document.body.style.background = '#ffffff';
+    window.scrollTo(0,0);
+}
+
+function navigateTo(page) {
+    ['schedule','patients','finances','reports','contacts','settings'].forEach(p => {
+        document.getElementById(p+'Page').style.display = p===page?'block':'none';
+    });
+    document.querySelectorAll('.app-nav-item').forEach(item => {
+        item.classList.remove('active');
+        if(item.dataset.nav===page) item.classList.add('active');
+    });
+    if(page==='schedule'){ renderCalendar(); updateStats(); }
+    document.getElementById('appSidebar').classList.remove('mobile-open');
+}
+
+function toggleMobileSidebar() {
+    document.getElementById('appSidebar').classList.toggle('mobile-open');
+}
+
+function updateMobileBtn() {
+    const btn = document.getElementById('mobileMenuBtn');
+    btn.style.display = window.innerWidth <= 768 ? 'flex' : 'none';
+    if(window.innerWidth > 768) document.getElementById('appSidebar').classList.remove('mobile-open');
+}
+
+// Calendar
+function renderCalendar() {
+    document.getElementById('calMonthLabel').textContent = new Date(calYear, calMonth).toLocaleDateString('en-US',{month:'long',year:'numeric'});
+    const grid = document.getElementById('calGrid');
+    const firstDay = new Date(calYear, calMonth, 1).getDay();
+    const dim = new Date(calYear, calMonth+1, 0).getDate();
+    const prevDim = new Date(calYear, calMonth, 0).getDate();
+    const today = new Date().toISOString().split('T')[0];
+    let html = '';
+    for(let i=firstDay-1; i>=0; i--){
+        const d = prevDim-i;
+        const ds = `${calYear}-${String(calMonth===0?12:calMonth).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        html += renderDay(d, ds, true);
+    }
+    for(let d=1; d<=dim; d++){
+        const ds = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        html += renderDay(d, ds, false, ds===today);
+    }
+    const total = firstDay+dim;
+    const rem = total%7===0?0:7-(total%7);
+    for(let d=1; d<=rem; d++){
+        const nm = calMonth===11?0:calMonth+1;
+        const ny = calMonth===11?calYear+1:calYear;
+        const ds = `${ny}-${String(nm+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        html += renderDay(d, ds, true);
+    }
+    grid.innerHTML = html;
+}
+
+function renderDay(day, dateStr, otherMonth=false, isToday=false) {
+    const dayApts = appointments.filter(a=>a.date===dateStr).sort((a,b)=>a.time.localeCompare(b.time));
+    let cls = 'cal-day';
+    if(otherMonth) cls += ' other-month';
+    if(isToday) cls += ' today';
+    const maxV = 3;
+    const vis = dayApts.slice(0,maxV);
+    let aHtml = vis.map(a=>`<div class="cal-apt ${a.color}" onclick="event.stopPropagation(); editApt(${a.id})" title="${a.patientName} ${a.time}">${a.time} ${a.patientName.split(' ')[0]}</div>`).join('');
+    if(dayApts.length>maxV) aHtml += `<div style="font-size:0.6rem;color:var(--primary);font-weight:700;cursor:pointer;">+${dayApts.length-maxV} more</div>`;
+    return `<div class="${cls}" onclick="openAptModal('${dateStr}')"><div class="cal-day-num">${day}</div>${aHtml}</div>`;
+}
+
+function changeCalMonth(d) {
+    calMonth += d;
+    if(calMonth>11){calMonth=0;calYear++;}
+    if(calMonth<0){calMonth=11;calYear--;}
+    renderCalendar();
+}
+
+function goToTodayCal() {
+    const t = new Date();
+    calMonth = t.getMonth();
+    calYear = t.getFullYear();
+    renderCalendar();
+}
+
+// Appointments
+function openAptModal(dateStr=null) {
+    editingAptId = null;
+    document.getElementById('aptModalTitle').textContent = 'New Appointment';
+    document.getElementById('aptId').value = '';
+    document.getElementById('aptName').value = '';
+    document.getElementById('aptType').value = 'Consultation';
+    document.getElementById('aptDate').value = dateStr || new Date().toISOString().split('T')[0];
+    document.getElementById('aptTime').value = '09:00';
+    document.getElementById('aptDuration').value = '30';
+    document.getElementById('aptColor').value = 'p';
+    document.getElementById('aptNotes').value = '';
+    document.getElementById('aptModal').classList.add('active');
+    document.getElementById('aptName').focus();
+}
+
+function editApt(id) {
+    const a = appointments.find(x=>x.id===id);
+    if(!a) return;
+    editingAptId = id;
+    document.getElementById('aptModalTitle').textContent = 'Edit Appointment';
+    document.getElementById('aptId').value = id;
+    document.getElementById('aptName').value = a.patientName;
+    document.getElementById('aptType').value = a.type;
+    document.getElementById('aptDate').value = a.date;
+    document.getElementById('aptTime').value = a.time;
+    document.getElementById('aptDuration').value = a.duration;
+    document.getElementById('aptColor').value = a.color;
+    document.getElementById('aptNotes').value = a.notes||'';
+    document.getElementById('aptModal').classList.add('active');
+}
+
+function saveApt() {
+    const name = document.getElementById('aptName').value.trim();
+    const type = document.getElementById('aptType').value;
+    const date = document.getElementById('aptDate').value;
+    const time = document.getElementById('aptTime').value;
+    const duration = parseInt(document.getElementById('aptDuration').value);
+    const color = document.getElementById('aptColor').value;
+    const notes = document.getElementById('aptNotes').value.trim();
+    if(!name||!date||!time){showToast('Please fill all required fields.','error');return;}
+    if(editingAptId){
+        const idx = appointments.findIndex(a=>a.id===editingAptId);
+        if(idx!==-1) appointments[idx] = {...appointments[idx], patientName:name, type, date, time, duration, color, notes};
+        showToast('Appointment updated! ✅','success');
+    } else {
+        appointments.push({id:Date.now(), patientName:name, type, date, time, duration, color, notes});
+        showToast(`Appointment for ${name} created! 📅`,'success');
+    }
+    editingAptId = null;
+    localStorage.setItem('pp_appointments', JSON.stringify(appointments));
+    closeAptModal();
+    renderCalendar();
+    updateStats();
+}
+
+function closeAptModal() {
+    document.getElementById('aptModal').classList.remove('active');
+    editingAptId = null;
+}
+
+function updateStats() {
+    const today = new Date().toISOString().split('T')[0];
+    const todayApts = appointments.filter(a=>a.date===today);
+    document.getElementById('statToday').textContent = todayApts.length;
+    document.getElementById('todayBadge').textContent = todayApts.length;
+    document.getElementById('headerTodayCount').textContent = todayApts.length;
+    const now = new Date();
+    const sow = new Date(now); sow.setDate(now.getDate()-now.getDay());
+    let wc = 0;
+    for(let i=0; i<7; i++){const d=new Date(sow); d.setDate(d.getDate()+i); wc += appointments.filter(a=>a.date===d.toISOString().split('T')[0]).length;}
+    document.getElementById('statWeek').textContent = wc;
+    const td = appointments.reduce((s,a)=>s+a.duration,0);
+    document.getElementById('statAvg').textContent = (appointments.length?Math.round(td/appointments.length):30)+'m';
+    document.getElementById('statNew').textContent = Math.floor(appointments.length*0.15);
+}
+
+// Toast
+function showToast(msg, type='info') {
+    const c = document.getElementById('toastContainer');
+    const t = document.createElement('div');
+    t.className = `toast toast-${type}`;
+    t.textContent = msg;
+    t.onclick = ()=>{t.style.opacity='0';t.style.transform='translateX(100%)';t.style.transition='all 0.3s';setTimeout(()=>t.remove(),300);};
+    c.appendChild(t);
+    setTimeout(()=>{if(t.parentNode){t.style.opacity='0';t.style.transform='translateX(100%)';t.style.transition='all 0.3s';setTimeout(()=>{if(t.parentNode)t.remove();},300);}},3500);
+}
+
+// Modal overlay click
+document.addEventListener('click', e => {
+    if(e.target.classList.contains('modal-overlay')) e.target.classList.remove('active');
+});
+
+// Init landing
+document.addEventListener('DOMContentLoaded', () => {
+    // Landing page is visible by default
+});
+
+// Expose
+window.enterApp = enterApp;
+window.exitApp = exitApp;
+window.navigateTo = navigateTo;
+window.toggleMobileSidebar = toggleMobileSidebar;
+window.changeCalMonth = changeCalMonth;
+window.goToTodayCal = goToTodayCal;
+window.openAptModal = openAptModal;
+window.editApt = editApt;
+window.saveApt = saveApt;
+window.closeAptModal = closeAptModal;
+window.showToast = showToast;
+</script>
+</body>
+</html>
